@@ -2,11 +2,13 @@ const {
 	MarkdownRenderChild,
 	Notice,
 	Plugin,
+	requestUrl,
 	TFile,
 	normalizePath,
 } = require("obsidian");
 
 const NOTELET_LANGUAGE = "notelet";
+const WEB_NOTELET_LANGUAGE = "notelet-web";
 const NOTELETS_FOLDER = "Notelets";
 const NOTELETS_ASSETS_FOLDER = "Notelets/_assets";
 
@@ -69,6 +71,21 @@ module.exports = class NoteletsPlugin extends Plugin {
 				ctx.addChild(child);
 			}
 		);
+
+		this.registerMarkdownCodeBlockProcessor(
+			WEB_NOTELET_LANGUAGE,
+			(source, el, ctx) => {
+				ctx.addChild(new WebNoteletRenderChild(el, source));
+			}
+		);
+
+		this.addCommand({
+			id: "import-url-as-notelet",
+			name: "Import from URL",
+			callback: () => {
+				void this.importUrl();
+			},
+		});
 
 		this.addCommand({
 			id: "create-new-notelet",
@@ -185,6 +202,55 @@ module.exports = class NoteletsPlugin extends Plugin {
 	 * SINGLE HTML IMPORT
 	 * ============================================================
 	 */
+
+	async importUrl() {
+		const input = window.prompt("Enter the URL of a public HTML page:")?.trim();
+		if (!input) {
+			return;
+		}
+
+		let url;
+		try {
+			url = new URL(input);
+			if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
+				throw new Error("Invalid web URL");
+			}
+		} catch {
+			new Notice("Enter a valid HTTP or HTTPS URL without credentials.");
+			return;
+		}
+
+		try {
+			const response = await requestUrl({ url: url.href, throw: false });
+			if (response.status < 200 || response.status >= 300) {
+				new Notice(`Could not import the page (HTTP ${response.status}).`);
+				return;
+			}
+
+			const contentType = Object.entries(response.headers).find(
+				([name]) => name.toLowerCase() === "content-type"
+			)?.[1];
+			if (!/^text\/html(?:\s*;|\s*$)/i.test(contentType?.trim() ?? "") || !response.text.trim()) {
+				new Notice("The URL did not return an HTML page.");
+				return;
+			}
+
+			const template = document.createElement("template");
+			template.innerHTML = response.text;
+			const title = template.content.querySelector("title")?.textContent.trim() || url.hostname;
+			const safeName = sanitizeFileName(title).slice(0, 120).trimEnd();
+
+			await this.ensureFolderRecursive(NOTELETS_FOLDER);
+			const notePath = await this.getAvailableNotePath(NOTELETS_FOLDER, safeName);
+			const base = `<base href="${escapeHtmlAttribute(url.href)}">`;
+			const html = response.text.replace(/^(\s*<!doctype\s+html\s*>)?/i, (doctype) => `${doctype}\n${base}\n`);
+
+			await this.createNoteletFile(notePath, html, null, null, false, url.href);
+		} catch (error) {
+			console.error("URL Notelet import failed:", error);
+			new Notice("Could not import the page. Check the URL and your connection.");
+		}
+	}
 
 	async importHtmlFile() {
 		const input =
@@ -1180,7 +1246,8 @@ module.exports = class NoteletsPlugin extends Plugin {
 		html,
 		sourceName,
 		assetRoot,
-		openInSourceMode
+		openInSourceMode,
+		sourceUrl = null
 	) {
 		const fence =
 			createSafeFence(html);
@@ -1191,7 +1258,12 @@ module.exports = class NoteletsPlugin extends Plugin {
 			"notelet-version: 1",
 		];
 
-		if (sourceName) {
+		if (sourceUrl) {
+			frontmatter.push(
+				`source-url: "${escapeYamlString(sourceUrl)}"`,
+				`imported: "${new Date().toISOString()}"`
+			);
+		} else if (sourceName) {
 			frontmatter.push(
 				`source-file: "${escapeYamlString(sourceName)}"`
 			);
@@ -1218,7 +1290,7 @@ module.exports = class NoteletsPlugin extends Plugin {
 		const markdown = [
 			...frontmatter,
 			"",
-			`${fence}${NOTELET_LANGUAGE}`,
+			`${fence}${sourceUrl ? WEB_NOTELET_LANGUAGE : NOTELET_LANGUAGE}`,
 			html,
 			fence,
 			"",
@@ -1405,6 +1477,43 @@ module.exports = class NoteletsPlugin extends Plugin {
  * NOTELET RENDERER
  * ==============================================================
  */
+
+class WebNoteletRenderChild extends MarkdownRenderChild {
+	constructor(containerEl, html) {
+		super(containerEl);
+		this.html = html;
+	}
+
+	onload() {
+		this.containerEl.empty();
+		this.containerEl.addClass("notelet-container");
+
+		const iframe = document.createElement("iframe");
+		iframe.addClass("notelet-frame");
+		iframe.setAttribute("sandbox", "");
+		iframe.setAttribute("title", "Imported webpage");
+		iframe.referrerPolicy = "no-referrer";
+
+		const policy = [
+			"default-src 'none'",
+			"style-src 'unsafe-inline' https: http:",
+			"img-src https: http: data:",
+			"font-src https: http: data:",
+			"media-src https: http:",
+		].join("; ");
+		const metadata = `<meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer">`;
+		iframe.srcdoc = this.html.replace(
+			/^(\s*<!doctype\s+html\s*>)?/i,
+			(doctype) => `${doctype}${metadata}`
+		);
+		this.containerEl.appendChild(iframe);
+		this.iframe = iframe;
+	}
+
+	onunload() {
+		this.iframe?.remove();
+	}
+}
 
 class NoteletRenderChild extends MarkdownRenderChild {
 	constructor(

@@ -67,6 +67,7 @@ Notelets currently adds three commands to Obsidian:
 
 - **Notelets: Create new Notelet** — creates a blank starter Notelet in the `Notelets` folder and opens it in Source mode.
 - **Notelets: Import HTML as Notelet** — imports a single self-contained `.html` or `.htm` file.
+- **Notelets: Import from URL** — saves the HTML from a public HTTP or HTTPS page as an editable Notelet. The note records the source URL. The preview blocks scripts and can load styles, images, fonts, and media from the web.
 - **Notelets: Import app folder as Notelet** — imports a frontend app directory, bundles local text dependencies, and copies referenced binary assets into the vault.
 
 A ribbon button is also available for importing an HTML file as a Notelet.
