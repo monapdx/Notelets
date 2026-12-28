@@ -1,18 +1,18 @@
-# Notelets
+# 𝐍𝐎𝐓𝐄𝐋𝐄𝐓𝐒
 
 ![Obsidian Badge](https://img.shields.io/badge/Obsidian-7C3AED?logo=obsidian&logoColor=fff&style=flat-square)
 
-**Turn Obsidian notes into interactive mini-apps.**
+𝐓𝐮𝐫𝐧 𝐎𝐛𝐬𝐢𝐝𝐢𝐚𝐧 𝐧𝐨𝐭𝐞𝐬 𝐢𝐧𝐭𝐨 𝐢𝐧𝐭𝐞𝐫𝐚𝐜𝐭𝐢𝐯𝐞 𝐦𝐢𝐧𝐢-𝐚𝐩𝐩𝐬.
 
 <img src="https://raw.githubusercontent.com/monapdx/Notelets/refs/heads/main/banner.png">
 
 <div align="center"><img src="https://raw.githubusercontent.com/monapdx/Notelets/refs/heads/main/assets/pink-checkmark.gif"> <img src="https://raw.githubusercontent.com/monapdx/Notelets/refs/heads/main/assets/html.gif">  <img src="https://raw.githubusercontent.com/monapdx/Notelets/refs/heads/main/assets/hot-pink-lab.gif"></div>
 
-Notelets is an Obsidian plugin for creating and importing small frontend applications directly into your vault. A Notelet is still an ordinary Markdown note, but its embedded HTML, CSS, and JavaScript can render as a working interactive interface inside Obsidian.
+> 𝑵𝒐𝒕𝒆𝒍𝒆𝒕𝒔 𝑖𝑠 𝑎𝑛 𝑶𝒃𝒔𝒊𝒅𝒊𝒂𝒏 𝑝𝑙𝑢𝑔𝑖𝑛 𝑓𝑜𝑟 𝑐𝑟𝑒𝑎𝑡𝑖𝑛𝑔 𝑎𝑛𝑑 𝑖𝑚𝑝𝑜𝑟𝑡𝑖𝑛𝑔 𝑠𝑚𝑎𝑙𝑙 𝒇𝒓𝒐𝒏𝒕𝒆𝒏𝒅 𝒂𝒑𝒑𝒍𝒊𝒄𝒂𝒕𝒊𝒐𝒏𝒔 𝑑𝑖𝑟𝑒𝑐𝑡𝑙𝑦 𝑖𝑛𝑡𝑜 𝑦𝑜𝑢𝑟 𝑣𝑎𝑢𝑙𝑡. 𝐴 𝑁𝑜𝑡𝑒𝑙𝑒𝑡 𝑖𝑠 𝑠𝑡𝑖𝑙𝑙 𝑎𝑛 𝑜𝑟𝑑𝑖𝑛𝑎𝑟𝑦 𝑴𝒂𝒓𝒌𝒅𝒐𝒘𝒏 𝑛𝑜𝑡𝑒, 𝑏𝑢𝑡 𝑖𝑡𝑠 𝑒𝑚𝑏𝑒𝑑𝑑𝑒𝑑 𝐻𝑇𝑀𝐿, 𝐶𝑆𝑆, 𝑎𝑛𝑑 𝐽𝑎𝑣𝑎𝑆𝑐𝑟𝑖𝑝𝑡 𝑐𝑎𝑛 𝑟𝑒𝑛𝑑𝑒𝑟 𝑎𝑠 𝑎 𝑤𝑜𝑟𝑘𝑖𝑛𝑔 𝑖𝑛𝑡𝑒𝑟𝑎𝑐𝑡𝑖𝑣𝑒 𝑖𝑛𝑡𝑒𝑟𝑓𝑎𝑐𝑒 𝑖𝑛𝑠𝑖𝑑𝑒 𝑂𝑏𝑠𝑖𝑑𝑖𝑎𝑛.
 
 Import a self-contained HTML file, import an entire frontend project folder, or start from a blank Notelet template and build directly in Obsidian.
 
-## Features
+## 𝐅𝐄𝐀𝐓𝐔𝐑𝐄𝐒
 
 - **Create blank Notelets** with a ready-to-edit HTML/CSS/JavaScript starter template.
 - **Import standalone HTML files** as interactive Obsidian notes.
@@ -25,7 +25,7 @@ Import a self-contained HTML file, import an entire frontend project folder, or 
 - **Keep large binary assets out of Markdown.** Imported media is stored as normal vault files instead of being converted to giant base64 strings.
 - **Keep the source editable.** Switch the note to Source mode whenever you want to edit the embedded application code.
 
-## What is a Notelet?
+## 𝐖𝐇𝐀𝐓 𝐈𝐒 𝐀 𝐍𝐎𝐓𝐄𝐋𝐄𝐓?
 
 A Notelet is a Markdown note containing a fenced `notelet` block:
 
@@ -61,7 +61,7 @@ notelet-version: 1
 
 In Reading mode, Notelets renders that block as an interactive iframe. In Source mode, the underlying HTML, CSS, and JavaScript remain directly editable inside the note.
 
-## Commands
+## 𝐂𝐎𝐌𝐌𝐀𝐍𝐃𝐒
 
 Notelets currently adds three commands to Obsidian:
 
@@ -71,7 +71,7 @@ Notelets currently adds three commands to Obsidian:
 
 A ribbon button is also available for importing an HTML file as a Notelet.
 
-## Importing an app folder
+## 𝐈𝐌𝐏𝐎𝐑𝐓 𝐀 𝐅𝐎𝐋𝐃𝐄𝐑
 
 Folder import is intended for small frontend projects such as:
 
@@ -108,34 +108,11 @@ Your Vault/
 
 The original source folder is no longer required after a successful import.
 
-## Asset handling
+## 𝐀𝐒𝐒𝐄𝐓 𝐇𝐀𝐍𝐃𝐋𝐈𝐍𝐆
 
-Large images and media files are **not** embedded into the Markdown as base64 data. Instead, Notelets copies referenced assets into `Notelets/_assets/` and stores lightweight internal references in the Notelet source.
+Handling assets has turned out to be a real pain in the ass, if you'll excuse the language. I'm working on restoring/fixing it, but if you have experienced with this aspect of development for Obsidian plugins, PLEASE feel free to submit an issue or pull request!
 
-When the note renders, those references are resolved to Obsidian resource paths for the iframe.
-
-Supported asset types currently include common:
-
-- Images: PNG, JPEG, GIF, WebP, AVIF, SVG, ICO, BMP, APNG
-- Audio: MP3, WAV, OGG, M4A, AAC, FLAC
-- Video: MP4, WebM, OGV, MOV
-- Fonts: WOFF, WOFF2, TTF, OTF
-
-Filename matching also supports JavaScript-driven interfaces where an asset name is stored in data and assigned later, for example:
-
-```js
-const activities = [
-  { label: "Chores", icon: "chores.gif" },
-  { label: "Creative", icon: "creative.gif" }
-];
-
-const image = document.createElement("img");
-image.src = activities[0].icon;
-```
-
-If the selected folder contains exactly one matching `chores.gif`, Notelets can import and resolve it automatically.
-
-## Persistent state
+## 𝐏𝐄𝐑𝐒𝐈𝐒𝐓𝐄𝐍𝐓 𝐒𝐓𝐀𝐓𝐄
 
 Many small frontend apps use `localStorage` for persistence. Sandboxed Notelets use a storage bridge so compatible apps can continue using familiar code such as:
 
@@ -146,41 +123,7 @@ const saved = localStorage.getItem("my-app-state");
 
 Notelets stores that data through the plugin so it can be restored when the Notelet is opened again.
 
-## Installation
-
-Notelets is currently installed manually.
-
-Create this folder inside your vault:
-
-```text
-.obsidian/plugins/notelets/
-```
-
-Place the plugin files inside it:
-
-```text
-notelets/
-├── main.js
-├── manifest.json
-└── styles.css
-```
-
-Then:
-
-1. Open **Obsidian → Settings → Community plugins**.
-2. Reload or refresh the installed plugin list if necessary.
-3. Enable **Notelets**.
-
-## Security
-
-> [!WARNING]
-> **Only import or run Notelets from sources you trust.**
-
-Notelets is intentionally designed to execute frontend JavaScript. Its iframe currently uses both `allow-scripts` and `allow-same-origin` so imported applications can function correctly and access copied vault assets.
-
-That means a Notelet should be treated as **executable content**, not as passive Markdown. Do not import unknown or untrusted HTML projects simply to inspect them.
-
-## Current limitations
+## 𝐋𝐈𝐌𝐈𝐓𝐀𝐓𝐈𝐎𝐍𝐒
 
 - Notelets is intended for **frontend-only** applications. It does not provide a backend server.
 - Apps that depend on remote APIs, browser features restricted by Electron, authentication flows, or special origin/security requirements may not behave exactly as they do in a normal browser.
