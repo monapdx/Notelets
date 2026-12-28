@@ -133,6 +133,6 @@ Notelets stores that data through the plugin so it can be restored when the Note
 
 ## 𝐍𝐄𝐄𝐃 𝐂𝐔𝐒𝐓𝐎𝐌 𝐎𝐁𝐒𝐈𝐃𝐈𝐀𝐍 𝐖𝐎𝐑𝐊?
 
-<img align="left" src="https://raw.githubusercontent.com/monapdx/Notelets/5081777813dcfbbbac4da35fe68cc6fab1f9f521/assets/obsidian-icon.svg" height="50">I offer freelance services for custom Obsidian **[plugins](https://community.obsidian.md/plugins/skeletal)**, **[themes](https://community.obsidian.md/themes/electrocution)**, **workflows**, and even complete **vault designs**. 
+<img align="left" src="https://raw.githubusercontent.com/monapdx/Notelets/5081777813dcfbbbac4da35fe68cc6fab1f9f521/assets/obsidian-icon.svg" height="50">I develop custom Obsidian **[plugins](https://community.obsidian.md/plugins/skeletal)**, design **[themes](https://community.obsidian.md/themes/electrocution)**, and build purpose-driven **vaults**. My work focuses on extending Obsidian's native functionality, improving the user experience, and creating **personalized workflows** that adapt to how people actually work. 
 
-<a href='https://ko-fi.com/O4O41XT7AO' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi4.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
+**[I'm available for hire](https://ko-fi.com/O4O41XT7AO)** to develop custom plugins, themes, and vault setups tailored to your specific needs.
