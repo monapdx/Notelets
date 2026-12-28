@@ -131,10 +131,6 @@ Notelets stores that data through the plugin so it can be restored when the Note
 - Ambiguous duplicate asset filenames may require explicit relative paths in the source project.
 - External resources remain external unless they are part of the selected local project and can be resolved during import.
 
-## Why Notelets?
+## 𝐍𝐄𝐄𝐃 𝐂𝐔𝐒𝐓𝐎𝐌 𝐎𝐁𝐒𝐈𝐃𝐈𝐀𝐍 𝐖𝐎𝐑𝐊?
 
-Obsidian notes are usually documents. Notelets makes them capable of being tools.
-
-A Notelet can be a kanban board, tracker, calculator, generator, recorder, form, dashboard, visualizer, or any other small interface that can run entirely in frontend HTML, CSS, and JavaScript—while remaining part of the vault alongside ordinary notes.
-
-The goal is not to make Obsidian imitate a browser. It is to make **interactive mini-apps a native-feeling kind of note**.
+<img align="left" src="https://raw.githubusercontent.com/monapdx/Notelets/5081777813dcfbbbac4da35fe68cc6fab1f9f521/assets/obsidian-icon.svg" height="50">I offer freelance services for custom Obsidian **[plugins](https://community.obsidian.md/plugins/skeletal)**, **[themes](https://community.obsidian.md/themes/electrocution)**, **workflows**, and even complete **vault designs**. 
